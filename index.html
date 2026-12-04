@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Willie 🦦💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe4ec 0%, #fff0f5 50%, #fce1e4 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: #4a2c35;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-float {
+      position: fixed;
+      font-size: 22px;
+      opacity: 0.25;
+      animation: floatUp 10s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+      50% { opacity: 0.65; }
+      100% { transform: translateY(-10vh) rotate(20deg); opacity: 0; }
+    }
+
+    .music-pill {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #ffb3c6;
+      border-radius: 50px;
+      padding: 8px 14px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(214, 51, 108, 0.15);
+      font-size: 13px;
+      font-weight: 700;
+      color: #d6336c;
+      cursor: pointer;
+    }
+
+    .intro-screen {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .intro-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      padding: 40px 26px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 22px 55px rgba(225, 95, 130, 0.22);
+      border: 2px solid #ffd6e0;
+      animation: popIn 0.6s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .otter-bounce {
+      font-size: 68px;
+      display: inline-block;
+      margin-bottom: 12px;
+      animation: wiggle 1.8s infinite;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-6deg) translateY(0); }
+      50% { transform: rotate(6deg) translateY(-8px); }
+    }
+
+    .intro-card h1 {
+      font-family: 'Playfair Display', serif;
+      color: #d6336c;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .intro-card p {
+      color: #6d4c56;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .open-btn {
+      background: linear-gradient(135deg, #ff4d79, #ff758f);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 15px 30px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(255, 77, 121, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .open-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .journey-container {
+      display: none;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 70px 18px 90px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      color: #d6336c;
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      font-size: 14.5px;
+      color: #7a525e;
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      margin-bottom: 24px;
+    }
+
+    .reveal-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .photo-card {
+      background: #fff;
+      padding: 12px 12px 18px;
+      border-radius: 22px;
+      box-shadow: 0 14px 34px rgba(214, 51, 108, 0.14);
+      border: 1.5px solid #ffd6e0;
+      text-align: center;
+    }
+
+    .photo-card img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .photo-placeholder {
+      background: #fff0f3;
+      border: 2px dashed #ff8fab;
+      border-radius: 14px;
+      padding: 40px 16px;
+      color: #a63a5c;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .photo-caption {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #c23b67;
+    }
+
+    .letter-chunk {
+      background: rgba(255, 255, 255, 0.94);
+      border-left: 4px solid #ff4d79;
+      border-radius: 18px;
+      padding: 20px;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: #4a2c35;
+      box-shadow: 0 10px 26px rgba(214, 51, 108, 0.08);
+    }
+
+    .sign-off {
+      margin-top: 14px;
+      font-weight: 700;
+      color: #d6336c;
+      font-size: 16px;
+    }
+
+    .forgive-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 28px;
+      padding: 32px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(225, 95, 130, 0.2);
+      border: 2px solid #ffb3c6;
+      margin-top: 32px;
+    }
+
+    .forgive-card h2 {
+      font-family: 'Playfair Display', serif;
+      color: #d6336c;
+      font-size: 27px;
+      margin-bottom: 10px;
+    }
+
+    .plea-text {
+      min-height: 48px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #c92a2a;
+      background: #fff0f3;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 14px 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.45;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 50px;
+      padding: 12px 24px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4d79, #ff758f);
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 77, 121, 0.35);
+      z-index: 20;
+    }
+
+    .runaway-btn {
+      background: #f1f3f5;
+      color: #495057;
+      border: 1.5px solid #dee2e6;
+      z-index: 15;
+    }
+
+    .celebration-box {
+      display: none;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 2px dashed #ffc2d1;
+      animation: popIn 0.5s ease;
+    }
+
+    .coupon {
+      background: linear-gradient(135deg, #fff0f3, #ffe3e8);
+      border: 2px dashed #ff758f;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .coupon-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #d6336c;
+      font-weight: 700;
+    }
+
+    .coupon-desc {
+      font-size: 16px;
+      font-weight: 700;
+      color: #3b232a;
+      margin-top: 4px;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="Shane Filan - Beautiful In White (Official Video)(M4A_128K).m4a" type="audio/mp4" />
+  </audio>
+
+  <button class="music-pill" id="musicPill" type="button">
+    <span id="musicIcon">🎶</span>
+    <span id="musicStatus">Playing: Beautiful in White</span>
+  </button>
+
+  <section class="intro-screen" id="introScreen">
+    <div class="intro-card">
+      <div class="otter-bounce">🦦💌</div>
+      <h1>Incoming Delivery for Willie!</h1>
+      <p>
+        Warning: Contains cute memories, extreme honesty, and one very sorry babygirl 🥺💕<br>
+        Turn your volume up a little before opening!
+      </p>
+      <button class="open-btn" id="startBtn" type="button">Tap to Open ✨</button>
+    </div>
+  </section>
+
+  <main class="journey-container" id="journeyContainer">
+    <div class="section-header">
+      <h2>Scroll slowly, Willie 💕</h2>
+      <p>Look at us first before you judge me 🥺👇</p>
+    </div>
+
+    <div class="reveal-item photo-card">
+      <img src="IMG_20261012_192420_465.jpg" alt="Memory 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+      <div class="photo-placeholder" style="display:none;">Photo 1 missing</div>
+      <div class="photo-caption">My favorite place to be 🥺💕</div>
+    </div>
+
+    <div class="reveal-item letter-chunk">
+      heyyy 💕🥹 baby💕🫶..I got your message in the morning.. honestly I felt so heartbroken after I read it..and I wanna say I am really sorry for what I put you through yesterday and the previous day..it was so selfish of me..I didn't think of how you'd feel..I was so scared of telling you where I was going.. cause I didn't want you to feel bad..but me not telling you was what hurt..ik I was supposed to tell you..and I regret what I did...💔
+    </div>
+
+    <div class="reveal-item photo-card">
+      <img src="IMG_20261022_173644_615.jpg" alt="Memory 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+      <div class="photo-placeholder" style="display:none;">Photo 2 missing</div>
+      <div class="photo-caption">Look at that smile you give me 😭✨</div>
+    </div>
+
+    <div class="reveal-item letter-chunk">
+      I hate it when we argue I hate it when we disagree and these are things that can be fixed...ik we have a problem with communicating but mostly I think am the one who doesn't communicate..and I want to change that..I really love and I don't want to loose you..you are my safe space 💕🥹and you are the reason behind my smile lately 💕you make me happy 🥹my heart and face light's up whenever I see you 💋
+    </div>
+
+    <div class="reveal-item photo-card">
+      <img src="IMG_20261022_173706_936.jpg" alt="Memory 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+      <div class="photo-placeholder" style="display:none;">Photo 3 missing</div>
+      <div class="photo-caption">Best friend &amp; lover in one person 🫶</div>
+    </div>
+
+    <div class="reveal-item photo-card">
+      <img src="IMG_20261022_173648_719.jpg" alt="Memory 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+      <div class="photo-placeholder" style="display:none;">Photo 4 missing</div>
+      <div class="photo-caption">Every little moment with you 💕✨</div>
+    </div>
+
+    <div class="reveal-item letter-chunk">
+      still can't believe I got the friendship and love I craved for  in one person..and it's you💕🥹..idk what I would do without your fat aah 😂😂.. thank you for making it easy for me to be when am around you.. you've done so much for me ..and that's something I really appreciate....you mean the entire kiambu and murang'a county to me 😂😂..I love you 💕🫶..and am so sorry 😔..hope you find it in your heart to forgive me ..
+      <div class="sign-off">
+        Yours babyyyyyy<br>
+        Careen 🎀💋
+      </div>
+    </div>
+
+    <div class="reveal-item photo-card">
+      <img src="IMG_20261022_173712_903.jpg" alt="Memory 5" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+      <div class="photo-placeholder" style="display:none;">Photo 5 missing</div>
+      <div class="photo-caption">Always us 💕🦦</div>
+    </div>
+
+    <div class="reveal-item forgive-card" id="forgiveCard">
+      <div style="font-size: 52px; margin-bottom: 8px;" id="moodEmoji">🦦🥺</div>
+      <h2>So Willie... will you forgive me?</h2>
+      <div class="plea-text" id="pleaText">Choose wisely 👀💕</div>
+
+      <div class="btn-group" id="btnGroup">
+        <button class="action-btn" id="yesBtn" type="button">Yes 💖</button>
+        <button class="action-btn runaway-btn" id="noBtn" type="button">No 😤</button>
+        <button class="action-btn runaway-btn" id="notSureBtn" type="button">Not sure 🤔</button>
+      </div>
+
+      <div class="celebration-box" id="celebrationBox">
+        <div style="font-size: 46px; margin-bottom: 6px;">🥰🎉💕</div>
+        <h3 style="color: #d6336c; font-size: 22px; margin-bottom: 6px;">YAYYYYY! Best decision ever!</h3>
+        <p style="font-size: 14.5px; color: #5c3a44;">I love you endlessly, Willie. Come get your hug! 🫂💋</p>
+        <div class="coupon">
+          <div class="coupon-title">🎟️ Official Peace Offering</div>
+          <div class="coupon-desc">1x Big Hug + Quality Time &amp; Treats On Careen</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const introScreen = document.getElementById('introScreen');
+    const journeyContainer = document.getElementById('journeyContainer');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicPill = document.getElementById('musicPill');
+    const musicStatus = document.getElementById('musicStatus');
+    const musicIcon = document.getElementById('musicIcon');
+
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const notSureBtn = document.getElementById('notSureBtn');
+    const pleaText = document.getElementById('pleaText');
+    const moodEmoji = document.getElementById('moodEmoji');
+    const celebrationBox = document.getElementById('celebrationBox');
+
+    const NO_MESSAGE = 'Now where do you even get the audacity to press NO😂😂..now take your ass to the other options 🙃';
+    const NOT_SURE_MESSAGE = 'Out of all answer in this world 🌍 you choose to press not sure..you are going nuts now...I can see 👀you don want to forgive me 😂 okay sassy ass bitch 😂🚶😮‍💨am outttttt!!!!!!';
+
+    let yesScale = 1;
+    let isPlaying = false;
+
+    startBtn.addEventListener('click', () => {
+      introScreen.style.display = 'none';
+      journeyContainer.style.display = 'block';
+      musicPill.style.display = 'flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicIcon.textContent = '🎶';
+        musicStatus.textContent = 'Playing: Beautiful in White';
+      }).catch(() => {
+        isPlaying = false;
+        musicIcon.textContent = '▶️';
+        musicStatus.textContent = 'Tap to play song';
+      });
+
+      revealOnScroll();
+    });
+
+    musicPill.addEventListener('click', () => {
+      if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+        musicIcon.textContent = '⏸️';
+        musicStatus.textContent = 'Paused (Tap to play)';
+      } else {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicIcon.textContent = '🎶';
+          musicStatus.textContent = 'Playing: Beautiful in White';
+        }).catch(() => {});
+      }
+    });
+
+    const revealItems = document.querySelectorAll('.reveal-item');
+    function revealOnScroll() {
+      const triggerBottom = window.innerHeight * 0.88;
+      revealItems.forEach(item => {
+        const boxTop = item.getBoundingClientRect().top;
+        if (boxTop < triggerBottom) {
+          item.classList.add('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+
+    function dodgeButton(btn, msg, emoji) {
+      pleaText.textContent = msg;
+      moodEmoji.textContent = emoji;
+
+      yesScale = Math.min(yesScale + 0.14, 1.9);
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      btn.style.position = 'fixed';
+      const padding = 20;
+      const maxX = Math.max(padding, window.innerWidth - btn.offsetWidth - padding);
+      const maxY = Math.max(padding, window.innerHeight - btn.offsetHeight - padding);
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      btn.style.left = `${randomX}px`;
+      btn.style.top = `${randomY}px`;
+    }
+
+    ['mouseover', 'touchstart', 'click'].forEach(evt => {
+      noBtn.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dodgeButton(noBtn, NO_MESSAGE, '🙃😂');
+      });
+
+      notSureBtn.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dodgeButton(notSureBtn, NOT_SURE_MESSAGE, '🦦😮‍💨');
+      });
+    });
+
+    yesBtn.addEventListener('click', () => {
+      noBtn.style.display = 'none';
+      notSureBtn.style.display = 'none';
+      yesBtn.style.transform = 'scale(1.1)';
+      pleaText.textContent = 'I knew you couldn’t stay mad at me 🥰💕';
+      moodEmoji.textContent = '🥰💖';
+      celebrationBox.style.display = 'block';
+      launchConfetti();
+    });
+
+    function createFloatingBg() {
+      const icons = ['💖', '💕', '🦦', '💌', '🌸'];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('div');
+        el.classList.add('bg-float');
+        el.textContent = icons[i % icons.length];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (7 + Math.random() * 6) + 's';
+        el.style.animationDelay = Math.random() * 5 + 's';
+        document.body.appendChild(el);
+      }
+    }
+    createFloatingBg();
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = [];
+      const colors = ['#ff4d79', '#ff85a1', '#fbb1bd', '#ffd166', '#ff758f'];
+
+      for (let i = 0; i < 120; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speed: Math.random() * 3 + 2,
+          angle: Math.random() * 360
+        });
+      }
+
+      function update() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speed;
+          p.angle += 2;
+          if (p.y > canvas.height) p.y = -10;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          ctx.restore();
+        });
+        requestAnimationFrame(update);
+      }
+      update();
+    }
+  </script>
+</body>
+        </html>
+  
